@@ -17,11 +17,15 @@ RUN git init -q . \
  && git fetch -q --depth 1 origin "${LLAMA_CPP_REF}" \
  && git checkout -q FETCH_HEAD
 
-# Build with CPU backend variants for broad hardware support
+# Build with CPU backend variants for broad hardware support.
+# No embedded web UI: we only proxy llama-server's API, and the prebuilt UI is
+# fetched at build time from a Hugging Face bucket by version (our shallow
+# fetch asks for "b1", which falls back to "latest"), so it isn't pinned.
 RUN cmake -S . -B build \
         -DCMAKE_BUILD_TYPE=Release \
         -DGGML_NATIVE=OFF \
         -DLLAMA_BUILD_TESTS=OFF \
+        -DLLAMA_USE_PREBUILT_UI=OFF \
         -DGGML_BACKEND_DL=ON \
         -DGGML_CPU_ALL_VARIANTS=ON && \
     cmake --build build -j $(nproc)
