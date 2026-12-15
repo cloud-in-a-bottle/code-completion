@@ -39,7 +39,7 @@ RUN apt-get update && \
         python3 \
         python3-pip \
         python3-venv && \
-    pip3 install --break-system-packages "huggingface-hub[hf_xet]==2.3.0" "hf-xet==1.7.0" && \
+    pip3 install --break-system-packages "huggingface-hub[hf_xet]==2.6.0" "hf-xet==1.8.0" && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
